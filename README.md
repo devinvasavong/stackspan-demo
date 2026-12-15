@@ -29,3 +29,7 @@ DATABASE_URL=postgres://… npm run db:migrate
 ```
 
 The preview health check calls `/api/health`.
+
+## License
+
+Source-available under the [PolyForm Noncommercial License 1.0.0](./LICENSE.md). Noncommercial use only.
