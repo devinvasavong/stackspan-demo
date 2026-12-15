@@ -12,5 +12,6 @@ export async function POST(request: Request) {
 
   const priced = priceCart(lines);
   if (!priced.ok) return Response.json({ error: priced.error }, { status: 422 });
-  return Response.json(priced);
+  // Prices are per cart and change with stock: never cache them.
+  return Response.json({ ...priced, currency: "USD" }, { headers: { "Cache-Control": "no-store" } });
 }

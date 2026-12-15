@@ -16,7 +16,8 @@ describe("POST /api/checkout", () => {
   it("prices a valid cart", async () => {
     const response = await checkout({ lines: [{ productId: "notebook", quantity: 2 }] });
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ ok: true, subtotalCents: 2400 });
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(await response.json()).toMatchObject({ ok: true, subtotalCents: 2400, currency: "USD" });
   });
 
   it("rejects an invalid cart with 422", async () => {
